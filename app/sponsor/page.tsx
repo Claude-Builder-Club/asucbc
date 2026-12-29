@@ -603,7 +603,7 @@ export default function SponsorPage() {
           <div className="flex flex-col items-center gap-3 pt-2">
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center rounded-xl border border-transparent bg-[var(--theme-button-bg)] px-8 py-3 text-base font-semibold text-white shadow-lg transition hover:scale-[1.02] hover:bg-[var(--theme-button-hover-bg)] hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-text-accent)]"
+              className="inline-flex items-center justify-center rounded-xl border border-transparent bg-[var(--theme-button-bg)] px-8 py-3 text-base font-semibold text-[var(--theme-button-text)] shadow-lg transition hover:scale-[1.02] hover:bg-[var(--theme-button-hover-bg)] hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-text-accent)]"
             >
               Get in Touch &rarr;
             </Link>

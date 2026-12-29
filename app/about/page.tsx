@@ -67,10 +67,10 @@ export default function About() {
               <div className="relative">
                 <Image
                   src="/claude-image.svg"
-                  alt="Claude 3-7 Illustration"
+                  alt="Illustration of a hand holding a flower beside a face in profile"
                   width={800}
                   height={800}
-                  className="w-[36rem] h-[36rem] lg:w-[40rem] lg:h-[40rem] object-contain claude-image-dark-mode"
+                  className="w-72 h-72 sm:w-[36rem] sm:h-[36rem] lg:w-[40rem] lg:h-[40rem] object-contain claude-image-dark-mode"
                 />
               </div>
             </motion.div>
@@ -78,7 +78,7 @@ export default function About() {
             {/* Right side - Content */}
             <div className="text-center lg:text-left">
               <Heading level="h1" animate={false} className="mb-6">
-                About Anthropic
+                About the Club
               </Heading>
               <Text size="lg" variant="secondary" className="mb-8 max-w-2xl mx-auto lg:mx-0">
                 The Arizona State University Claude Builder Club is a

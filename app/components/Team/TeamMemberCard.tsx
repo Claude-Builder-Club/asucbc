@@ -63,7 +63,7 @@ export const TeamMemberCard = ({
             src={member.image}
             alt={name}
             className={`w-full h-full object-cover text-[var(--theme-text-primary)] fill-[var(--theme-text-primary)] ${
-              member.image === "/staff/claude.svg" ? "p-20 mb-20" : ""
+              member.image === "/staff/claude.svg" ? "p-20 mb-20 dark:invert" : ""
             }`}
             style={{
               maskImage:

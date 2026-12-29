@@ -277,7 +277,7 @@ export default function TablingPage() {
                     >
                       <div className="flex items-center justify-center gap-2 px-6 py-3 bg-[var(--theme-button-bg)] text-[var(--theme-button-text)] rounded-lg hover:bg-[var(--theme-button-hover-bg)] transition-colors shadow-lg">
                         <ExternalLink className="w-5 h-5" />
-                        <Text size="sm" className="font-semibold text-white">
+                        <Text size="sm" className="font-semibold !text-[var(--theme-button-text)]">
                           Visit Portfolio
                         </Text>
                       </div>

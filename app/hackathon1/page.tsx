@@ -1062,11 +1062,6 @@ export default function Hackathon() {
             transition={{ duration: 0.6, delay: 0.5 }}
           >
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Link href="/hackathon/signup">
-                <Button size="lg" className="text-lg px-8 py-6">
-                  Register Now
-                </Button>
-              </Link>
               <div className="text-[var(--theme-text-dark)]">
                 <p className="font-bold">Memorial Union, Pima (230)</p>
                 <p className="text-sm">11 AM Start • Nov 8-9</p>
@@ -1658,32 +1653,6 @@ export default function Hackathon() {
                 delay={0.4}
               /> */}
             </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-20 px-4 sm:px-8">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <Heading level="h2" className="text-4xl sm:text-5xl font-bold mb-6">
-              Ready to{" "}
-              <span className="text-[var(--theme-text-accent)]">Build?</span>
-            </Heading>
-            <Text size="lg" className="mb-8 max-w-2xl mx-auto">
-              Join us for 24 hours of innovation, collaboration, and creativity.
-              All skill levels welcome!
-            </Text>
-            <Link href="/hackathon/signup">
-              <Button size="lg" className="text-lg px-10 py-6">
-                Sign Up Now
-              </Button>
-            </Link>
           </motion.div>
         </div>
       </section>

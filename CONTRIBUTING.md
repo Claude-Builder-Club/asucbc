@@ -1,6 +1,6 @@
 # Contributing to ASU CBC
 
-Thank you for your interest in contributing to the ASU Blockchain Club website! We welcome contributions from the community.
+Thank you for your interest in contributing to the ASU Claude Builder Club website! We welcome contributions from the community.
 
 ## How to Contribute
 

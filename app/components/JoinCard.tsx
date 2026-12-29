@@ -86,7 +86,7 @@ export default function JoinCard({
         </motion.div>
         <motion.ul
           variants={itemVariants}
-          className="list-disc pl-4 text-sm sm:text-base text-[var(--theme-text-primary)]/80 space-y-1 mb-4"
+          className="list-disc pl-4 text-left text-sm sm:text-base text-[var(--theme-text-primary)]/80 space-y-1 mb-4"
         >
           <motion.li variants={listItemVariants}>
             Six Free Months of Claude Pro + $25 in API credits

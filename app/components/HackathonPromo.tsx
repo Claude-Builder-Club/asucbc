@@ -49,7 +49,7 @@ export default function HackathonPromo({
               Join us for 2+ days of innovation and creativity. Build the future with AI at ASU.
             </Text>
 
-            <ul className="list-disc space-y-1.5 mb-4 text-base pl-6">
+            <ul className="list-disc text-left space-y-1.5 mb-4 text-base pl-6">
               <li>Build amazing projects with Claude AI</li>
               <li>Network with fellow developers</li>
               <li>Free food and resources</li>

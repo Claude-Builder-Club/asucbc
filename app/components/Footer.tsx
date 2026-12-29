@@ -37,7 +37,7 @@ export default function Footer() {
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.5 }}
-      className="p-6 flex justify-between items-center relative z-10"
+      className="p-6 pr-24 flex justify-between items-center relative z-10"
     >
       {/* Left side - Club info */}
       <motion.p
@@ -54,7 +54,7 @@ export default function Footer() {
         className="flex items-center gap-2 text-[var(--theme-text-accent)] text-xs"
       >
         <motion.a
-          href="https://github.com/shiven01/asucbc"
+          href="https://github.com/Claude-Builder-Club/asucbc"
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center gap-2 text-[var(--theme-text-primary)] hover:text-[var(--theme-text-accent)] transition-colors duration-200 font-medium"

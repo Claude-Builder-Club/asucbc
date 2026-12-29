@@ -19,7 +19,7 @@ export default function NotFoundPage() {
             <div className="flex flex-wrap justify-center gap-4">
               <Link
                 href="/"
-                className="inline-flex items-center justify-center rounded-xl border border-transparent bg-[var(--theme-button-bg)] px-6 py-3 text-base font-semibold text-white shadow-lg transition hover:-translate-y-1 hover:bg-[var(--theme-button-hover-bg)] hover:shadow-xl"
+                className="inline-flex items-center justify-center rounded-xl border border-transparent bg-[var(--theme-button-bg)] px-6 py-3 text-base font-semibold text-[var(--theme-button-text)] shadow-lg transition hover:-translate-y-1 hover:bg-[var(--theme-button-hover-bg)] hover:shadow-xl"
               >
                 Return Home
               </Link>

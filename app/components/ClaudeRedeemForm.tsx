@@ -484,7 +484,7 @@ export default function ClaudeRedeemForm() {
         </div>
 
         {/* Action Buttons */}
-        <div className="pt-6 flex gap-2">
+        <div className="pt-6 flex flex-col sm:flex-row gap-2">
           <Button
             type="submit"
             variant="primary"
@@ -492,7 +492,7 @@ export default function ClaudeRedeemForm() {
             disabled={
               isSubmitting || locationStatus !== "success" || cooldownActive
             }
-            className={`w-1/2 ${
+            className={`sm:flex-1 ${
               isSubmitting || locationStatus !== "success" || cooldownActive
                 ? "!bg-gray-400"
                 : ""
@@ -531,7 +531,7 @@ export default function ClaudeRedeemForm() {
               type="button"
               variant="secondary"
               size="lg"
-              className="w-1/2 flex items-center justify-center gap-2"
+              className="sm:flex-1 flex items-center justify-center gap-2"
               onClick={() => window.open(calendarUrl, '_blank', 'noopener,noreferrer')}
             >
               <svg
