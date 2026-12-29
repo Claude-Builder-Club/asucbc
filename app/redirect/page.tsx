@@ -20,7 +20,12 @@ function RedirectContent() {
 
     // Validate URL format
     try {
-      new URL(targetUrl);
+      const { protocol } = new URL(targetUrl);
+      // Block javascript:, data: and other schemes that could run code on our domain
+      if (protocol !== "https:" && protocol !== "http:") {
+        setError("Only http and https links are supported.");
+        return;
+      }
     } catch {
       setError("Invalid URL format provided.");
       return;
