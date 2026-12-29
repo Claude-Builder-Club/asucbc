@@ -3,15 +3,20 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { getHeaderNavigationItems } from "@/lib/navigation-config";
+import {
+  getHeaderNavigationEntries,
+  isNavigationGroup,
+  type NavigationItem,
+} from "@/lib/navigation-config";
 import CommandMenu from "./CommandMenu";
-// import { showHackathonPromo } from "@/app/theme-config";
+import NavDropdown from "./NavDropdown";
+import Wordmark from "./Wordmark";
 
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isCommandMenuOpen, setIsCommandMenuOpen] = useState(false);
   const [isMac, setIsMac] = useState(false);
-  const navigationItems = getHeaderNavigationItems();
+  const navigationEntries = getHeaderNavigationEntries();
 
   useEffect(() => {
     setIsMac(/Mac|iPhone|iPad|iPod/.test(navigator.userAgent));
@@ -93,6 +98,37 @@ export default function Header() {
     },
   };
 
+  const renderMobileItem = (item: NavigationItem) => {
+    const isDefault = item.variant === "default" || !item.variant;
+    const isPrimary = item.variant === "primary";
+    const isGlass = item.variant === "glass";
+
+    const classes = isDefault
+      ? "text-[var(--theme-text-primary)] hover:text-[var(--theme-text-accent)] hover:bg-[var(--theme-text-accent)]/10"
+      : isPrimary
+      ? "bg-[var(--theme-button-bg)] text-[var(--theme-button-text)] hover:bg-[var(--theme-button-hover-bg)] hover:text-[var(--theme-button-hover-text)] transition-all duration-300 ease-in-out font-medium text-base font-sans border border-[var(--theme-button-border)] hover:border-[var(--theme-button-hover-border)]"
+      : isGlass
+      ? "glass text-[var(--theme-text-primary)] font-medium text-base font-sans"
+      : "bg-[var(--theme-button-alternate-bg)] text-[var(--theme-button-alternate-text)] hover:bg-[var(--theme-button-hover-bg)] hover:text-[var(--theme-button-hover-text)] transition-all duration-300 ease-in-out font-medium text-base font-sans border border-[var(--theme-button-alternate-border)] hover:border-[var(--theme-button-hover-border)]";
+
+    return (
+      <motion.div key={item.href} variants={mobileItemVariants}>
+        <Link
+          href={item.href}
+          target={item.isExternal ? "_blank" : undefined}
+          rel={
+            item.isExternal ? "noopener noreferrer" : undefined
+          }
+          className={`flex px-3 py-4 ${classes} rounded-lg min-h-[48px] items-center touch-manipulation`}
+          onClick={() => setIsMobileMenuOpen(false)}
+          data-umami-event={item.umamiEvent}
+        >
+          {item.label}
+        </Link>
+      </motion.div>
+    );
+  };
+
   return (
     <header className="w-full mesh-background-header top-0 sticky z-50 backdrop-blur-md border-b border-[var(--theme-card-border)] shadow-sm">
       {/* <GradualBlur position="bottom" strength={3} height="4rem" className={`z-0 relative`} /> */}
@@ -106,33 +142,45 @@ export default function Header() {
           >
             <Link
               href="/"
-              className={`relative z-10 group hover:scale-105 transition-all duration-200 px-4 py-3 rounded-lg hover:bg-white/10 min-h-[48px] flex items-center touch-manipulation`}
+              className="relative z-10 px-2 sm:px-4 min-h-12 flex items-center rounded-lg text-[var(--theme-text-primary)] hover:text-[var(--theme-text-accent)] touch-manipulation"
               data-umami-event="Logo Click"
             >
-              <h1 className="text-xl sm:text-2xl font-bold tracking-tight cursor-pointer font-sans whitespace-nowrap">
-                <span className="text-[var(--theme-text-primary)] group-hover:text-[var(--theme-text-accent)] transition-colors duration-200">
-                  ANTHROPIC
-                </span>{" "}
-                <span className="text-[var(--theme-text-primary)] group-hover:text-[var(--theme-text-accent)] transition-colors duration-200">
-                  @ ASU
-                </span>
-              </h1>
+              <Wordmark />
             </Link>
           </motion.div>
 
           {/* Navigation buttons in the middle */}
-          <nav className="hidden lg:flex items-center space-x-8 overflow-visible">
-            {navigationItems.map((item, index) => {
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 2xl:gap-4 overflow-visible">
+            {navigationEntries.map((entry, index) => {
+              if (isNavigationGroup(entry)) {
+                return (
+                  <motion.div
+                    key={entry.label}
+                    custom={index}
+                    initial="hidden"
+                    animate="visible"
+                    variants={navItemVariants}
+                    className="relative z-20"
+                  >
+                    <NavDropdown group={entry} />
+                  </motion.div>
+                );
+              }
+
+              const item = entry;
               const isDefault = item.variant === "default" || !item.variant;
               const isPrimary = item.variant === "primary";
+              const isGlass = item.variant === "glass";
               const isSecondary = item.variant === "secondary";
 
-              const baseClasses = `relative z-10 transition-all duration-200 font-medium font-sans px-${isDefault ? '4' : '6'} py-3 rounded-${isDefault ? 'md' : 'lg'} min-h-[48px] flex items-center touch-manipulation`;
+              const baseClasses = `relative z-10 transition-all duration-200 font-medium font-sans ${isDefault ? 'px-2.5 xl:px-3.5 min-h-12 rounded-md' : 'px-3.5 xl:px-4 min-h-9 mx-1 rounded-lg'} flex items-center whitespace-nowrap text-[15px] touch-manipulation`;
               
               const variantClasses = isDefault
                 ? "text-[var(--theme-text-primary)] hover:text-[var(--theme-text-accent)] hover:bg-white/10"
                 : isPrimary
-                ? "bg-[var(--theme-button-bg)] text-white hover:bg-[var(--theme-button-hover-bg)] hover:shadow-lg"
+                ? "bg-[var(--theme-button-bg)] text-[var(--theme-button-text)] hover:bg-[var(--theme-button-hover-bg)] hover:shadow-md"
+                : isGlass
+                ? "glass text-[var(--theme-text-primary)]"
                 : "bg-[var(--theme-button-alternate-bg)] text-[var(--theme-button-alternate-text)] hover:bg-[var(--theme-button-hover-bg)] hover:text-[var(--theme-button-hover-text)] hover:shadow-lg border border-transparent hover:border-[var(--theme-button-hover-border)]";
 
               return (
@@ -145,8 +193,8 @@ export default function Header() {
                   className={isSecondary ? "relative z-10" : undefined}
                 >
                   <motion.div
-                    whileHover={{ scale: 1.05, y: isDefault ? 0 : -2 }}
-                    whileTap={{ scale: 0.95 }}
+                    whileHover={{ y: isDefault ? 0 : -1 }}
+                    whileTap={{ scale: 0.97 }}
                   >
                     <Link
                       href={item.href}
@@ -164,7 +212,7 @@ export default function Header() {
 
             {/* Command Menu Trigger Button */}
             <motion.div
-              custom={navigationItems.length}
+              custom={navigationEntries.length}
               initial="hidden"
               animate="visible"
               variants={navItemVariants}
@@ -190,7 +238,7 @@ export default function Header() {
                     d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
                   />
                 </svg>
-                <span className="flex items-center gap-0.5 text-xs text-[var(--theme-text-primary)]/60">
+                <span className="hidden xl:flex items-center gap-0.5 text-xs text-[var(--theme-text-primary)]/60">
                   <kbd className="inline-flex items-center justify-center min-w-[20px] h-5 px-1 rounded border border-[var(--theme-text-primary)]/20 bg-[var(--theme-text-primary)]/5 font-sans font-medium">
                     {isMac ? "⌘" : "Ctrl"}
                   </kbd>
@@ -228,6 +276,7 @@ export default function Header() {
               onClick={toggleMobileMenu}
               className="text-[var(--theme-text-primary)] hover:text-[var(--theme-text-accent)] transition-colors duration-200 font-sans p-2 rounded-lg hover:bg-white/10 min-h-[48px] min-w-[48px] flex items-center justify-center touch-manipulation"
               aria-label="Toggle mobile menu"
+              aria-expanded={isMobileMenuOpen}
               data-umami-event="Mobile Menu Toggle"
             >
               {isMobileMenuOpen ? (
@@ -273,34 +322,26 @@ export default function Header() {
               variants={mobileMenuVariants}
               className="lg:hidden overflow-hidden"
             >
-              <div className="px-2 pt-2 pb-3 space-y-1 bg-[var(--theme-card-bg)] backdrop-blur-sm border-t border-[var(--theme-card-border)] rounded-2xl">
-                {navigationItems.map((item)=>{
-                  const isDefault = item.variant === "default" || !item.variant;
-                  const isPrimary = item.variant === "primary";
-
-                  const classes = isDefault
-                    ? "text-[var(--theme-text-primary)] hover:text-[var(--theme-text-accent)] hover:bg-[var(--theme-text-accent)]/10"
-                    : isPrimary
-                    ? "bg-[var(--theme-button-bg)] text-[var(--theme-button-text)] hover:bg-[var(--theme-button-hover-bg)] hover:text-[var(--theme-button-hover-text)] transition-all duration-300 ease-in-out font-medium text-base font-sans border border-[var(--theme-button-border)] hover:border-[var(--theme-button-hover-border)]"
-                    : "bg-[var(--theme-button-alternate-bg)] text-[var(--theme-button-alternate-text)] hover:bg-[var(--theme-button-hover-bg)] hover:text-[var(--theme-button-hover-text)] transition-all duration-300 ease-in-out font-medium text-base font-sans border border-[var(--theme-button-alternate-border)] hover:border-[var(--theme-button-hover-border)]";
-
-                  return (
-                    <motion.div key={item.href} variants={mobileItemVariants}>
-                      <Link
-                        href={item.href}
-                        target={item.isExternal ? "_blank" : undefined}
-                        rel={
-                          item.isExternal ? "noopener noreferrer" : undefined
-                        }
-                        className={`flex px-3 py-4 ${classes} rounded-lg min-h-[48px] items-center touch-manipulation`}
-                        onClick={() => setIsMobileMenuOpen(false)}
-                        data-umami-event={item.umamiEvent}
+              <div className="px-2 pt-2 pb-3 space-y-1 bg-[var(--theme-card-bg)] backdrop-blur-sm border-t border-[var(--theme-card-border)] rounded-2xl max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain">
+                {navigationEntries.map((entry) =>
+                  isNavigationGroup(entry) ? (
+                    <section
+                      key={entry.label}
+                      aria-label={entry.label}
+                      className="pb-1 border-b border-[var(--theme-card-border)]"
+                    >
+                      <motion.p
+                        variants={mobileItemVariants}
+                        className="px-3 pt-3 pb-1 text-sm font-medium text-[var(--theme-text-primary)]/60"
                       >
-                        {item.label}
-                      </Link>
-                    </motion.div>
-                  );
-                })}
+                        {entry.label}
+                      </motion.p>
+                      {entry.items.map(renderMobileItem)}
+                    </section>
+                  ) : (
+                    renderMobileItem(entry)
+                  )
+                )}
               </div>
             </motion.div>
           )}

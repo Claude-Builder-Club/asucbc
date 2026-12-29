@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Poppins, Crimson_Pro } from "next/font/google";
+import { Caveat, Crimson_Pro, Poppins } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "./components/ThemeProvider";
@@ -18,6 +18,13 @@ const crimsonPro = Crimson_Pro({
   variable: "--font-crimson",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700", "800", "900"],
+});
+
+/** Handwriting, used only for the "Anthropic @ ASU" logo in the header */
+const wordmarkFont = Caveat({
+  variable: "--font-wordmark",
+  subsets: ["latin"],
+  weight: "700",
 });
 
 export const metadata: Metadata = {
@@ -44,7 +51,7 @@ export default function RootLayout({
       <head></head>
       <body
         suppressHydrationWarning
-        className={`${poppins.variable} ${crimsonPro.variable} antialiased absolute top-0 left-0 w-full h-[100dvh] overflow-auto`}
+        className={`${poppins.variable} ${crimsonPro.variable} ${wordmarkFont.variable} antialiased absolute top-0 left-0 w-full h-[100dvh] overflow-auto`}
       >
         <ThemeProvider
           attribute="class"

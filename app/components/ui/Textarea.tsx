@@ -34,7 +34,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     };
 
     const baseStyles =
-      "px-3 py-2 sm:px-4 sm:py-3 rounded-lg border-2 bg-[var(--theme-card-bg)] text-[var(--theme-text-primary)] placeholder:text-[var(--theme-text-primary)]/40 transition-all duration-300 focus:outline-none min-h-[100px] sm:min-h-[120px] touch-manipulation resize-y text-sm sm:text-base";
+      "px-3 py-2 sm:px-4 sm:py-3 rounded-lg border-2 bg-[var(--theme-card-bg)] text-[var(--theme-text-primary)] placeholder:text-[var(--theme-text-primary)]/40 transition-all duration-300 focus:outline-none min-h-[100px] sm:min-h-[120px] touch-manipulation resize-y text-base";
 
     const stateStyles = error
       ? "border-red-500 focus:border-red-600"

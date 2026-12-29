@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 
 export default function DarkModeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -13,7 +13,7 @@ export default function DarkModeToggle() {
   }, []);
 
   const toggleTheme = () => {
-    setTheme(theme === "light" ? "dark" : "light");
+    setTheme(resolvedTheme === "light" ? "dark" : "light");
   };
 
   const iconVariants = {
@@ -45,8 +45,8 @@ export default function DarkModeToggle() {
   return (
     <motion.button
       onClick={toggleTheme}
-      className="fixed bottom-6 right-6 z-50 p-3 rounded-full bg-[var(--theme-button-bg)] text-[var(--theme-button-text)] hover:bg-[var(--theme-button-hover-bg)] hover:text-[var(--theme-button-hover-text)] transition-all duration-300 shadow-lg border-2 border-transparent hover:border-[var(--theme-button-hover-border)] overflow-hidden"
-      aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+      className="fixed bottom-4 right-4 short:bottom-2 short:right-3 z-50 p-3 short:p-2 rounded-full bg-[var(--theme-button-bg)] text-[var(--theme-button-text)] hover:bg-[var(--theme-button-hover-bg)] hover:text-[var(--theme-button-hover-text)] transition-all duration-300 shadow-lg border-2 border-transparent hover:border-[var(--theme-button-hover-border)] overflow-hidden"
+      aria-label={`Switch to ${resolvedTheme === "light" ? "dark" : "light"} mode`}
       whileHover={{
         scale: 1.1,
         boxShadow: "0 10px 40px rgba(0, 0, 0, 0.3)",
@@ -80,7 +80,7 @@ export default function DarkModeToggle() {
       />
 
       <AnimatePresence mode="wait" initial={false}>
-        {theme === "light" ? (
+        {resolvedTheme === "light" ? (
           <motion.svg
             key="moon"
             xmlns="http://www.w3.org/2000/svg"

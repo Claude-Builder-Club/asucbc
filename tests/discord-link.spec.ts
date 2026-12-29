@@ -10,7 +10,7 @@ test.describe('Discord Invite Link', () => {
     
     // Find the Discord invite link/button
     // Looking for a link that contains "discord" in its text (case insensitive)
-    const discordLink = page.getByRole('link', { name: /discord/i });
+    const discordLink = page.getByRole('link', { name: /discord/i }).first();
     
     // Assert that the Discord link/button exists on the page
     await expect(discordLink).toBeVisible({
@@ -18,14 +18,14 @@ test.describe('Discord Invite Link', () => {
     });
     
     // Get the href attribute to verify it's the correct Discord invite link
-    const href = await discordLink.first().getAttribute('href');
+    const href = await discordLink.getAttribute('href');
     expect(href).toBe('https://discord.gg/PRh8F2XebB');
     
     // Click the Discord link and wait for navigation
     // This will open Discord in the same context
     const [newPage] = await Promise.all([
       context.waitForEvent('page', { timeout: 15000 }),
-      discordLink.first().click(),
+      discordLink.click(),
     ]);
     
     // Wait for the Discord page to load

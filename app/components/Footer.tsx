@@ -1,78 +1,92 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "framer-motion";
+import {
+  FaDiscord,
+  FaGithub,
+  FaInstagram,
+  FaLinkedinIn,
+} from "react-icons/fa6";
+import { SiClaude } from "react-icons/si";
+import { CLUB_LINKS } from "@/lib/club-info";
+import { getCommandMenuItems } from "@/lib/navigation-config";
 
-const footerVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      type: "spring" as const,
-      stiffness: 100,
-      damping: 20,
-      staggerChildren: 0.1,
-    },
+const SOCIAL_LINKS = [
+  { label: "Discord", href: CLUB_LINKS.discordInvite, Icon: FaDiscord },
+  { label: "Instagram", href: CLUB_LINKS.instagram, Icon: FaInstagram },
+  { label: "LinkedIn", href: CLUB_LINKS.linkedin, Icon: FaLinkedinIn },
+  {
+    label: "GitHub",
+    href: "https://github.com/Claude-Builder-Club/asucbc",
+    Icon: FaGithub,
   },
-};
+];
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 10 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      type: "spring" as const,
-      stiffness: 120,
-      damping: 15,
-    },
-  },
-};
+const linkStyles =
+  "inline-flex items-center min-h-11 text-sm font-medium text-[var(--theme-text-primary)]/75 hover:text-[var(--theme-text-accent)] transition-colors duration-200";
 
+/** One slim row on desktop, stacked and centered on phones and tablets. */
 export default function Footer() {
-  return (
-    <motion.footer
-      variants={footerVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.5 }}
-      className="p-6 flex justify-between items-center relative z-10"
-    >
-      {/* Left side - Club info */}
-      <motion.p
-        variants={itemVariants}
-        className="text-[var(--theme-text-accent)] font-medium text-sm"
-      >
-        <span className="hidden md:inline">Arizona State University Claude Builder Club</span>
-        <span className="md:hidden">ASU Claude Builder Club</span>
-      </motion.p>
+  // Pages come from the navigation config. Hidden ones stay out of the footer.
+  const pages = getCommandMenuItems().filter(
+    (item) => item.category !== "hidden" && item.href !== "/"
+  );
 
-      {/* Right side - Repo link */}
-      <motion.div
-        variants={itemVariants}
-        className="flex items-center gap-2 text-[var(--theme-text-accent)] text-xs"
-      >
-        <motion.a
-          href="https://github.com/shiven01/asucbc"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-2 text-[var(--theme-text-primary)] hover:text-[var(--theme-text-accent)] transition-colors duration-200 font-medium"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          aria-label="View our GitHub repository"
+  return (
+    <footer className="relative z-10 px-4 sm:px-6 lg:px-8 py-5 font-sans">
+      {/* Room on the right keeps the icons clear of the dark mode button
+          until the window is wide enough for it to sit outside the row */}
+      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center lg:justify-between gap-x-6 gap-y-1 lg:pr-12 min-[92rem]:pr-0">
+        <Link
+          href="/"
+          aria-label="Claude Builder Club at ASU, home"
+          className="inline-flex items-center gap-2.5 min-h-11 text-lg font-semibold whitespace-nowrap text-[var(--theme-text-primary)] hover:text-[var(--theme-text-accent)] transition-colors duration-200"
+          data-umami-event="Footer - Home"
         >
-          <svg
-            className="w-4 h-4"
-            fill="currentColor"
-            viewBox="0 0 24 24"
+          <SiClaude
             aria-hidden="true"
-          >
-            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.31-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.53-1.52.12-3.17 0 0 1.01-.32 3.3 1.23.96-.27 1.98-.4 3-.4 1.02 0 2.05.13 3.01.4 2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.58C20.56 21.8 24 17.3 24 12 24 5.37 18.63 0 12 0z" />
-          </svg>
-          <span>View our GitHub</span>
-        </motion.a>
-      </motion.div>
-    </motion.footer>
+            className="w-6 h-6 text-[var(--theme-text-accent)]"
+          />
+          @ ASU
+        </Link>
+
+        <div className="flex flex-col lg:flex-row items-center gap-x-6 xl:gap-x-8 gap-y-1">
+          <nav aria-label="Footer">
+            <ul className="flex flex-wrap justify-center gap-x-5 lg:gap-x-4 xl:gap-x-7">
+              {pages.map((page) => (
+                <li key={page.href}>
+                  <Link
+                    href={page.href}
+                    {...(page.isExternal
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                    className={linkStyles}
+                    data-umami-event={`Footer - ${page.label}`}
+                  >
+                    {page.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <ul className="flex lg:-mr-3">
+            {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  title={label}
+                  className={`${linkStyles} justify-center w-11`}
+                  data-umami-event={`Footer - ${label}`}
+                >
+                  <Icon aria-hidden="true" className="w-[18px] h-[18px]" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </footer>
   );
 }

@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { MEMBER_BENEFITS } from "@/lib/club-info";
 import { Heading, Text, Button, TiltCard } from "./ui";
 
 type JoinCardProps = {
   title?: string;
   subtitle?: string;
   discordHref?: string;
-  benefitsHref?: string;
+  checkInHref?: string;
   className?: string;
 };
 
@@ -54,7 +55,7 @@ export default function JoinCard({
   title = "Join the Claude Builder Club!",
   subtitle = "Meet fellow builders, learn fast, and collaborate on real projects across campus.",
   discordHref = "#",
-  benefitsHref = "#",
+  checkInHref = "#",
   className = "",
 }: JoinCardProps) {
   return (
@@ -65,31 +66,32 @@ export default function JoinCard({
       tiltMaxAngleY={5}
       scale={1.01}
       glareMaxOpacity={0.1}
-      className={`w-full ${className}`}
+      tiltClassName="h-full"
+      className={`w-full h-full short:p-4 ${className}`}
       childrenAreRelative={false}
     >
       <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="relative z-10"
+        className="relative z-10 h-full flex flex-col justify-between"
       >
         <motion.div variants={itemVariants}>
-          <Heading level="h4" animate={false} className="mb-3">
+          <Heading level="h4" animate={false} className="mb-3 short:mb-2">
             {title}
           </Heading>
         </motion.div>
         <motion.div variants={itemVariants}>
-          <Text size="base" variant="secondary" className="mb-4">
+          <Text size="base" variant="secondary" className="mb-4 short:mb-2 xshort:text-sm">
             {subtitle}
           </Text>
         </motion.div>
         <motion.ul
           variants={itemVariants}
-          className="list-disc pl-4 text-sm sm:text-base text-[var(--theme-text-primary)]/80 space-y-1 mb-4"
+          className="list-disc pl-4 text-left text-base xshort:text-sm text-[var(--theme-text-primary)]/80 space-y-1 mb-4 short:mb-2"
         >
           <motion.li variants={listItemVariants}>
-            Six Free Months of Claude Pro + $25 in API credits
+            {MEMBER_BENEFITS.claudePro} + {MEMBER_BENEFITS.apiCredits}
           </motion.li>
           <motion.li variants={listItemVariants}>
             Hands-on workshops and resources
@@ -99,8 +101,8 @@ export default function JoinCard({
           </motion.li>
         </motion.ul>
         <motion.div variants={itemVariants}>
-          <Text size="sm" variant="secondary" className="italic mb-4">
-            **Benefits require attendance at a CBC event for activation**
+          <Text size="sm" variant="secondary" className="italic mb-4 short:mb-3">
+            Check in at a club meeting to get Claude Pro and API credits.
           </Text>
         </motion.div>
 
@@ -126,15 +128,15 @@ export default function JoinCard({
             </Button>
           </Link>
           <Link
-            href={benefitsHref}
+            href={checkInHref}
             target="_blank"
             rel="noopener noreferrer"
             className="flex-1"
-            data-umami-event="Sign Up Benefits"
+            data-umami-event="Open Check-in Form"
             data-umami-event-location="JoinCard"
           >
-            <Button variant="secondary" size="md" fullWidth className="h-full">
-              Sign up for our email list!
+            <Button variant="secondary" size="md" fullWidth>
+              Join us
             </Button>
           </Link>
         </motion.div>

@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Heading, Text, Button } from "./ui";
 import Link from "next/link";
+import { CLUB_LINKS } from "@/lib/club-info";
 
 type HackathonCongratulationsProps = {
   onReset?: () => void;
@@ -177,7 +178,7 @@ export default function HackathonCongratulations({
       {/* Action Buttons */}
       <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 justify-center">
         <Link
-          href="https://discord.gg/PRh8F2XebB"
+          href={CLUB_LINKS.discordInvite}
           target="_blank"
           rel="noopener noreferrer"
           data-umami-event="Congratulations - Discord Join"

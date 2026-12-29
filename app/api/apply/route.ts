@@ -1,28 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
+// Every application goes here until each position has its own current officer
+const APPLICATIONS_INBOX = "wescuder@asu.edu";
+
 // Email routing per position
 const POSITION_EMAILS: Record<string, { to: string[]; cc?: string[] }> = {
-  business: {
-    to: ["ericli@asu.edu"],
-    cc: ["yuvambh@gmail.com"],
-  },
-  technology: {
-    to: ["tet@tet.moe", "shivenshekar01@gmail.com"],
-    cc: ["yuvambh@gmail.com"],
-  },
-  industry: {
-    to: ["tmavunga@tbird.asu.edu", "akok2@asu.edu", "shivenshekar01@gmail.com", "favarzam@asu.edu"],
-    cc: ["yuvambh@gmail.com"],
-  },
-  operations: {
-    to: ["shivenshekar01@gmail.com", "sjulaka7@asu.edu"],
-    cc: ["yuvambh@gmail.com"],
-  },
-  hackathon: {
-    to: ["shivenshekar01@gmail.com", "tet@tet.moe"],
-    cc: ["yuvambh@gmail.com"],
-  },
+  business: { to: [APPLICATIONS_INBOX] },
+  technology: { to: [APPLICATIONS_INBOX] },
+  industry: { to: [APPLICATIONS_INBOX] },
+  operations: { to: [APPLICATIONS_INBOX] },
+  hackathon: { to: [APPLICATIONS_INBOX] },
 };
 
 const POSITION_LABELS: Record<string, string> = {
@@ -57,6 +45,15 @@ const createTransporter = () => {
 
 const sanitize = (value: FormDataEntryValue | null) =>
   typeof value === "string" ? value.trim() : "";
+
+/** Applicant text must be escaped before it goes into an HTML email */
+const escapeHtml = (value: string) =>
+  value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 
 // ─── Admin notification email ─────────────────────────────────────────────────
 
@@ -152,7 +149,7 @@ function buildApplicantEmailHtml(params: {
       Thanks for applying to the <strong>ASU Claude Builder Club</strong>! We've received your application for the <strong style="color: #cc785c;">${positionLabels}</strong> position${positions.length > 1 ? "s" : ""}.
     </p>
     <p style="margin: 0 0 12px; font-size: 14px; line-height: 1.6; color: #555;">
-      Our team will review your application and reach out to you within <strong>5 business days</strong>.
+      Applications aren't open right now, but we'll consider yours and reach out if there's a fit.
     </p>
     <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #555;">
       In the meantime, feel free to check out our website or reach out if you have any questions.
@@ -180,7 +177,7 @@ function buildApplicantEmailText(params: {
 
 Thanks for applying to the ASU Claude Builder Club! We've received your application for the ${positionLabels} position${params.positions.length > 1 ? "s" : ""}.
 
-Our team will review your application and reach out to you within 5 business days.
+Applications aren't open right now, but we'll consider yours and reach out if there's a fit.
 
 Visit us at https://claudebuilder.club
 
@@ -255,6 +252,16 @@ export async function POST(request: NextRequest) {
     toSet.forEach((addr) => ccSet.delete(addr));
 
     const sharedParams = { fullName, email, phone, website, github, linkedin, positions, submittedAt };
+    const htmlParams = {
+      fullName: escapeHtml(fullName),
+      email: escapeHtml(email),
+      phone: escapeHtml(phone),
+      website: escapeHtml(website),
+      github: escapeHtml(github),
+      linkedin: escapeHtml(linkedin),
+      positions,
+      submittedAt,
+    };
     const attachments = attachment
       ? [{ filename: attachment.filename, content: attachment.content }]
       : [];
@@ -267,7 +274,7 @@ export async function POST(request: NextRequest) {
       replyTo: email,
       subject: `Officer Application : ${positionLabels}: ${fullName}`,
       text: buildAdminEmailText(sharedParams),
-      html: buildAdminEmailHtml(sharedParams),
+      html: buildAdminEmailHtml(htmlParams),
       attachments,
     });
 
@@ -277,7 +284,7 @@ export async function POST(request: NextRequest) {
       to: email,
       subject: `We received your application, ${fullName.split(" ")[0]}!`,
       text: buildApplicantEmailText({ fullName, positions, submittedAt }),
-      html: buildApplicantEmailHtml({ fullName, positions, submittedAt }),
+      html: buildApplicantEmailHtml(htmlParams),
     });
 
     await Promise.all([adminMail, applicantMail]);

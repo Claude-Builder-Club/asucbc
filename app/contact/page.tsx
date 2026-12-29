@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Header from "../components/Header";
-import Footer from "../components/Footer";
+import PageShell from "../components/ui/PageShell";
 import {
   Heading,
   Text,
@@ -126,43 +125,51 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-[100dvh] relative overflow-x-hidden">
-      <Header />
-      <main className="py-12 sm:py-16">
-        <Container size="md" animate>
-          <div className="mb-10 text-center space-y-4">
-            <Heading level="h1" animate={false}>
-              Contact Our Team
-            </Heading>
-            <Text size="lg" variant="secondary">
-              Share your project requirements, sponsorship ideas, or partnership
-              questions and we'll respond within two business days.
-            </Text>
-          </div>
+    <PageShell>
+      <Container size="md" animate className="!px-0">
+        <div className="mb-6 short:mb-4 xshort:mb-3 text-center space-y-3 short:space-y-1.5 xshort:space-y-1">
+          <Heading
+            level="h1"
+            animate={false}
+            className="md:!text-5xl short:!text-4xl xshort:!text-3xl"
+          >
+            Contact Our Team
+          </Heading>
+          <Text variant="secondary" className="text-balance lg:text-lg short:text-base">
+            Ask about sponsorships and partnerships, or get help with
+            membership, Claude Pro or API credits.
+          </Text>
+        </div>
 
-          {submitStatus === "success" && (
-            <Card gradient className="mb-8 text-center">
-              <Heading level="h3" animate={false} className="mb-2">
+        {submitStatus === "success" ? (
+          <Card animated={false} gradient className="text-center">
+            <div role="status" className="py-6">
+              <Heading
+                level="h3"
+                animate={false}
+                className="mb-2 short:!text-2xl"
+              >
                 Message received!
               </Heading>
-              <Text variant="secondary" className="mb-4">
-                Thanks for reaching out. We'll follow up shortly.
+              <Text variant="secondary" className="mb-6">
+                Thanks for reaching out. We&apos;ll respond within 5 business days.
               </Text>
-              <Button type="button" variant="secondary" onClick={resetForm}>
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={resetForm}
+                className="min-h-[44px]"
+              >
                 Send another message
               </Button>
-            </Card>
-          )}
-
-          {submitStatus === "error" && (
-            <div className="mb-6 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
-              We couldn't send your message. Please verify your connection or try
-              again later.
             </div>
-          )}
-
-          <Card animated={false} gradient>
-            <form onSubmit={handleSubmit} className="space-y-6">
+          </Card>
+        ) : (
+          <Card animated={false} gradient className="xshort:!p-4">
+            <form
+              onSubmit={handleSubmit}
+              className="grid grid-cols-1 lg:grid-cols-2 gap-5 short:gap-4 xshort:gap-3"
+            >
               <div>
                 <Label htmlFor="name" required>
                   Name
@@ -170,6 +177,7 @@ export default function ContactPage() {
                 <Input
                   id="name"
                   name="name"
+                  autoComplete="name"
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="Full Name"
@@ -186,22 +194,11 @@ export default function ContactPage() {
                   type="email"
                   id="email"
                   name="email"
+                  autoComplete="email"
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="fullname@asu.edu"
                   error={errors.email}
-                  fullWidth
-                />
-              </div>
-
-              <div>
-                <Label htmlFor="company">Company or Organization</Label>
-                <Input
-                  id="company"
-                  name="company"
-                  value={formData.company}
-                  onChange={handleChange}
-                  placeholder="Anthropic"
                   fullWidth
                 />
               </div>
@@ -215,13 +212,31 @@ export default function ContactPage() {
                   name="subject"
                   value={formData.subject}
                   onChange={handleChange}
-                  placeholder="Let's collaborate"
+                  placeholder="What is this about?"
                   error={errors.subject}
                   fullWidth
                 />
               </div>
 
               <div>
+                <Label htmlFor="company">
+                  Company or Organization{" "}
+                  <span className="text-xs opacity-60 font-normal">
+                    (optional)
+                  </span>
+                </Label>
+                <Input
+                  id="company"
+                  name="company"
+                  autoComplete="organization"
+                  value={formData.company}
+                  onChange={handleChange}
+                  placeholder="Company, school or club"
+                  fullWidth
+                />
+              </div>
+
+              <div className="lg:col-span-2">
                 <Label htmlFor="message" required>
                   Message
                 </Label>
@@ -230,29 +245,40 @@ export default function ContactPage() {
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
-                  rows={6}
-                  placeholder="Tell us about your project goals, timelines, and what success looks like."
+                  rows={3}
+                  placeholder="Tell us what you need. For a project or sponsorship, include your goals and timeline."
                   error={errors.message}
                   fullWidth
+                  className="!min-h-[150px] lg:!min-h-[180px] short:!min-h-[116px] xshort:!min-h-[92px]"
                 />
               </div>
 
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <Text size="xs" variant="secondary">
-                  We never share your information. Messages are sent securely via
-                  our SMTP provider.
+              {submitStatus === "error" && (
+                <div
+                  role="alert"
+                  className="lg:col-span-2 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-700 dark:text-red-200"
+                >
+                  We couldn&apos;t send your message. Please check your
+                  connection or try again later.
+                </div>
+              )}
+
+              <div className="lg:col-span-2 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <Text size="sm" variant="secondary">
+                  We&apos;ll respond within 5 business days.
                 </Text>
-                <Button type="submit" disabled={isSubmitting}>
+                <Button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="min-h-[44px] shrink-0"
+                >
                   {isSubmitting ? "Sending..." : "Send message"}
                 </Button>
               </div>
             </form>
           </Card>
-        </Container>
-        <div className="mt-16">
-          <Footer />
-        </div>
-      </main>
-    </div>
+        )}
+      </Container>
+    </PageShell>
   );
 }

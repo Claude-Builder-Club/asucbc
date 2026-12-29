@@ -109,9 +109,8 @@ export default function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
         transition={{ duration: 0.2, ease: "easeOut" }}
         className="w-full"
       >
-        <Command
+        <div
           className="rounded-xl border-2 border-[var(--theme-card-border)] bg-[var(--theme-card-bg)] shadow-2xl overflow-hidden"
-          shouldFilter={true}
         >
           {/* Search Input */}
           <div className="flex items-center gap-3 px-4 py-4 border-b border-[var(--theme-card-border)]">
@@ -167,7 +166,7 @@ export default function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
               to close
             </span>
           </div>
-        </Command>
+        </div>
       </motion.div>
     </Command.Dialog>
   );

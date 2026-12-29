@@ -277,7 +277,7 @@ export default function TablingPage() {
                     >
                       <div className="flex items-center justify-center gap-2 px-6 py-3 bg-[var(--theme-button-bg)] text-[var(--theme-button-text)] rounded-lg hover:bg-[var(--theme-button-hover-bg)] transition-colors shadow-lg">
                         <ExternalLink className="w-5 h-5" />
-                        <Text size="sm" className="font-semibold text-white">
+                        <Text size="sm" className="font-semibold !text-[var(--theme-button-text)]">
                           Visit Portfolio
                         </Text>
                       </div>
@@ -322,18 +322,9 @@ export default function TablingPage() {
               </div>
             </Card>
           </motion.div>
-
-          {/* Footer */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ type: "spring" as const, stiffness: 100, damping: 20, delay: 0.8 }}
-            className="pt-8"
-          >
-            <Footer />
-          </motion.div>
         </motion.div>
       </div>
+      <Footer />
     </div>
   );
 }

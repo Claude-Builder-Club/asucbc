@@ -3,16 +3,14 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import Confetti from "react-confetti-boom";
-import Header from "../components/Header";
-import Footer from "../components/Footer";
-const Countdown = dynamic(() => import("../components/Countdown"), { ssr: false });
-import { Heading, Text, Card, Button } from "../components/ui";
-import Link from "next/link";
+import Header from "../../components/Header";
+import Footer from "../../components/Footer";
+const Countdown = dynamic(() => import("../../components/Countdown"), { ssr: false });
+import { Heading, Text, Card } from "../../components/ui";
 import dynamic from "next/dynamic";
-import { notFound } from "next/navigation";
-import { showHackathonPromo } from "../theme-config";
-import WinnersGallery from "../components/WinnersGallery";
-import { hackasu1Winners } from "../data/hackathon1-winners";
+import PastEventBar from "../../components/archive/PastEventBar";
+import WinnersGallery from "../../components/WinnersGallery";
+import { hackasu1Winners } from "../../data/hackathon1-winners";
 
 const headerVariants = {
   hidden: { opacity: 0, y: -30 },
@@ -988,37 +986,11 @@ function PrizeItem({
 }
 
 export default function Hackathon() {
-  if (!showHackathonPromo) {
-    notFound();
-  }
-
   return (
     <div className="max-h-full flex flex-col">
       <Header />
 
-      {/* Previous Event Banner */}
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="sticky top-0 z-40 bg-gradient-to-r from-[var(--theme-text-accent)] to-[var(--theme-button-alternate-bg)] text-white shadow-lg"
-      >
-        <div className="max-w-6xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-sm sm:text-base">
-            <span className="text-xl">📚</span>
-            <span className="font-semibold">You're viewing a previous hackathon event (Nov 2025)</span>
-          </div>
-          <Link href="/hackathon2">
-            <Button
-              variant="secondary"
-              size="sm"
-              className="!bg-white !text-[var(--theme-text-accent)] hover:!bg-gray-100 whitespace-nowrap"
-            >
-              View Current Hackathon →
-            </Button>
-          </Link>
-        </div>
-      </motion.div>
+      <PastEventBar />
 
       {/* Hero Section */}
       <section className="relative pt-12 pb-20 px-4 sm:px-8 overflow-hidden">
@@ -1062,11 +1034,6 @@ export default function Hackathon() {
             transition={{ duration: 0.6, delay: 0.5 }}
           >
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Link href="/hackathon/signup">
-                <Button size="lg" className="text-lg px-8 py-6">
-                  Register Now
-                </Button>
-              </Link>
               <div className="text-[var(--theme-text-dark)]">
                 <p className="font-bold">Memorial Union, Pima (230)</p>
                 <p className="text-sm">11 AM Start • Nov 8-9</p>
@@ -1658,32 +1625,6 @@ export default function Hackathon() {
                 delay={0.4}
               /> */}
             </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-20 px-4 sm:px-8">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <Heading level="h2" className="text-4xl sm:text-5xl font-bold mb-6">
-              Ready to{" "}
-              <span className="text-[var(--theme-text-accent)]">Build?</span>
-            </Heading>
-            <Text size="lg" className="mb-8 max-w-2xl mx-auto">
-              Join us for 24 hours of innovation, collaboration, and creativity.
-              All skill levels welcome!
-            </Text>
-            <Link href="/hackathon/signup">
-              <Button size="lg" className="text-lg px-10 py-6">
-                Sign Up Now
-              </Button>
-            </Link>
           </motion.div>
         </div>
       </section>

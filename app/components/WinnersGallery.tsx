@@ -225,7 +225,7 @@ export default function WinnersGallery({
   description = "Celebrating the amazing projects from our hackathon",
 }: WinnersGalleryProps) {
   return (
-    <section className="py-16 px-4 sm:px-8">
+    <section id="winners" className="py-16 px-4 sm:px-8 scroll-mt-16">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

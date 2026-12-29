@@ -4,10 +4,11 @@ import { motion } from "framer-motion";
 
 export default function Template({ children }: { children: React.ReactNode }) {
   return (
+    // Fade only: a vertical slide would flash a scrollbar on pages that fit
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -20 }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
       transition={{
         type: "spring",
         stiffness: 100,
