@@ -32,12 +32,12 @@ export default function CalendarHeader({
   return (
     <div className="flex items-center justify-between mb-6">
       {/* Month Only */}
-      <Heading level="h2" animate={false} className="min-w-[120px]">
+      <Heading level="h2" animate={false} className="min-w-0 !text-xl min-[360px]:!text-2xl sm:!text-4xl lg:!text-3xl xl:!text-5xl">
         {monthName}
       </Heading>
 
       {/* Navigation Controls */}
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-0 sm:gap-4 lg:gap-1 xl:gap-4 shrink-0">
         {/* Previous Month Button */}
         <button
           onClick={() => handleButtonClick(onPreviousMonth, 'prev')}
@@ -66,7 +66,7 @@ export default function CalendarHeader({
         <button
           onClick={() => handleButtonClick(onGoToToday, 'today')}
           disabled={isLoading}
-          className={`px-4 py-2 text-sm font-medium hover:bg-[var(--theme-text-accent)]/20 hover:scale-105 hover:shadow-md rounded-full transition-all duration-300 ease-in-out disabled:opacity-50 disabled:cursor-not-allowed ${
+          className={`px-2 sm:px-4 py-2 text-sm font-medium hover:bg-[var(--theme-text-accent)]/20 hover:scale-105 hover:shadow-md rounded-full transition-all duration-300 ease-in-out disabled:opacity-50 disabled:cursor-not-allowed ${
             activeButton === 'today' ? 'bg-[var(--theme-text-accent)] scale-105 shadow-md text-white' : 'text-[var(--theme-text-primary)]'
           }`}
         >

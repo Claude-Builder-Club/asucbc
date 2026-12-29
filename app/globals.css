@@ -343,3 +343,15 @@ body {
 [cmdk-group-heading] {
   user-select: none;
 }
+
+/* Links inside calendar event descriptions */
+.event-description a[href] {
+  color: var(--theme-text-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.event-description a[href]:hover {
+  text-decoration-thickness: 2px;
+}
