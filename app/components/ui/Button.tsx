@@ -12,7 +12,7 @@ export interface ButtonProps
     | "onAnimationStart"
     | "onAnimationEnd"
   > {
-  variant?: "primary" | "secondary" | "ghost" | "outline";
+  variant?: "primary" | "secondary" | "neutral" | "ghost" | "outline" | "glass";
   size?: "sm" | "md" | "lg";
   fullWidth?: boolean;
   children: React.ReactNode;
@@ -37,19 +37,24 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variants = {
       primary:
-        "bg-[var(--theme-button-bg)] text-[var(--theme-button-text)] border-transparent hover:bg-[var(--theme-button-hover-bg)] disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-xl",
+        "bg-[var(--theme-button-bg)] text-[var(--theme-button-text)] border-transparent hover:bg-[var(--theme-button-hover-bg)] disabled:opacity-50 disabled:cursor-not-allowed shadow-sm hover:shadow-md",
       secondary:
-        "bg-[var(--theme-button-alternate-bg)] text-[var(--theme-button-alternate-text)] border-transparent hover:bg-[var(--theme-button-alternate-hover-bg)] hover:text-[var(--theme-button-alternate-hover-text)] disabled:opacity-50 disabled:cursor-not-allowed shadow-lg hover:shadow-xl",
+        "bg-[var(--theme-button-alternate-bg)] text-[var(--theme-button-alternate-text)] border-transparent hover:bg-[var(--theme-button-alternate-hover-bg)] hover:text-[var(--theme-button-alternate-hover-text)] disabled:opacity-50 disabled:cursor-not-allowed shadow-sm hover:shadow-md",
+      neutral:
+        "bg-[#5f5e5a] text-white border-transparent hover:bg-[#4a4946] dark:bg-[#4a4946] dark:hover:bg-[#5f5e5a] disabled:opacity-50 disabled:cursor-not-allowed shadow-sm hover:shadow-md",
       ghost:
         "bg-transparent text-[var(--theme-text-primary)] border-transparent hover:bg-white/10 hover:text-[var(--theme-text-accent)] disabled:opacity-50 disabled:cursor-not-allowed",
       outline:
         "bg-transparent text-[var(--theme-text-primary)] border-2 border-[var(--theme-card-border)] hover:border-transparent hover:bg-[var(--theme-text-accent)]/5 disabled:opacity-50 disabled:cursor-not-allowed",
+      glass:
+        "glass text-[var(--theme-text-primary)] disabled:opacity-50 disabled:cursor-not-allowed",
     };
 
+    // Slim with a mouse, still finger-sized on phones and tablets
     const sizes = {
-      sm: "px-4 py-1.5 text-sm min-h-[32px]",
-      md: "px-6 py-2 text-base min-h-[40px]",
-      lg: "px-8 py-2.5 text-lg min-h-[44px]",
+      sm: "px-4 py-1 text-sm min-h-8",
+      md: "px-5 py-1.5 text-[15px] min-h-9 max-lg:min-h-11",
+      lg: "px-6 py-2 text-base min-h-10 max-lg:min-h-11",
     };
 
     const widthClass = fullWidth ? "w-full" : "";
@@ -63,8 +68,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           disabled
             ? {}
             : {
-                scale: 1.05,
-                y: -3,
+                scale: 1.02,
+                y: -1,
                 transition: {
                   type: "spring",
                   stiffness: 500,
@@ -76,7 +81,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           disabled
             ? {}
             : {
-                scale: 0.92,
+                scale: 0.97,
                 y: 0,
                 transition: {
                   type: "spring",

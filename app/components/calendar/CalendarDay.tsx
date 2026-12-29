@@ -2,7 +2,11 @@
 
 import { memo, useCallback } from 'react';
 import { CalendarDay as CalendarDayType, CalendarEvent } from '@/types/calendar';
-import { truncateEventSummary } from '@/lib/calendar/utils';
+
+// Shared with the loading skeleton so the page doesn't jump when events load.
+// On desktop the cells take whatever height the window has left.
+export const DAY_CELL_HEIGHT =
+  'h-12 sm:h-16 lg:h-[clamp(3.125rem,calc((100dvh-26rem)/6),5rem)] short:h-[clamp(3.125rem,calc((100dvh-20rem)/6),5rem)]';
 
 interface CalendarDayProps {
   day: CalendarDayType;
@@ -33,12 +37,11 @@ export default memo(function CalendarDay({ day, onSelectDate, onEventClick }: Ca
   }, [handleDayClick]);
 
   const baseClasses = `
-    h-20 rounded-lg cursor-pointer transition-all duration-200
-    flex flex-col items-center justify-start relative
-    hover:bg-[var(--theme-text-accent)]/10
-    ${hasEvents ? 'bg-[var(--theme-text-accent)]/60 hover:bg-[var(--theme-text-accent)]/80' : ''}
-    ${isCurrentMonth && !hasEvents ? 'text-[var(--theme-text-primary)]' : 'text-[var(--theme-text-primary)]/40'}
-    ${hasEvents ? 'text-white' : ''}
+    ${DAY_CELL_HEIGHT} rounded-lg cursor-pointer transition-all duration-200
+    flex flex-col justify-center sm:justify-start overflow-hidden sm:pl-2 sm:pr-0.5 sm:py-1 xshort:py-0.5
+    ${hasEvents
+      ? 'bg-[var(--theme-button-alternate-bg)] text-[var(--theme-button-alternate-text)] hover:bg-[var(--theme-button-alternate-hover-bg)] hover:text-[var(--theme-button-alternate-hover-text)]'
+      : `hover:bg-[var(--theme-text-accent)]/10 ${isCurrentMonth ? 'text-[var(--theme-text-primary)]' : 'text-[var(--theme-text-primary)]/40'}`}
     ${isToday && !hasEvents ? 'ring-2 ring-[var(--theme-text-accent)] bg-[var(--theme-text-accent)]/10' : ''}
     ${isSelected && !hasEvents ? `${isToday ? '' : 'ring-2 ring-[var(--theme-text-accent)]/50'} bg-[var(--theme-text-accent)]/5` : ''}
   `;
@@ -49,30 +52,19 @@ export default memo(function CalendarDay({ day, onSelectDate, onEventClick }: Ca
       onClick={handleDayClick}
       role="button"
       tabIndex={0}
-      aria-label={`${day.date.toLocaleDateString()}${hasEvents ? `, ${day.events.length} events - click to view details` : ''}`}
+      aria-label={`${day.date.toLocaleDateString()}${hasEvents ? `, ${day.events.map((event) => event.summary).join(', ')} - click to view details` : ''}`}
       onKeyDown={handleKeyDown}
     >
-      {/* Day number */}
-      <div className={`text-sm font-medium mb-1 pl-2 self-start ${hasEvents ? 'text-white' : ''}`}>
+      <div className={`text-sm xshort:leading-4 text-center sm:text-left ${hasEvents ? 'font-bold' : 'font-medium'}`}>
         {dayNumber}
       </div>
 
-      {/* Events - only show if no events (for days without events) */}
-      {!hasEvents && (
-        <div className="flex-1 w-full">
-          {/* Empty space for days without events */}
-        </div>
-      )}
-
-      {/* Event content - always show the first event's summary when events exist */}
+      {/* Phone columns are too narrow for names, so the filled cell opens the details there */}
       {hasEvents && (
-        <div className="absolute inset-0 flex items-center justify-center px-1">
-          <div className="text-white text-[10px] font-medium text-center leading-tight max-w-full overflow-hidden">
-            {truncateEventSummary(day.events[0].summary, 30)}
-          </div>
+        <div className="hidden sm:line-clamp-2 lg:[@media(min-height:54rem)]:line-clamp-3 text-xs font-medium leading-tight [overflow-wrap:anywhere] hyphens-auto">
+          {day.events[0].summary}
         </div>
       )}
-
     </div>
   );
 });

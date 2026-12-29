@@ -65,6 +65,27 @@ The industry partnership and contact forms rely on SMTP to deliver submissions. 
 
 With the webhook configured, every form entry is delivered both via email and Discord.
 
+## Hackathons and the Archive
+
+- `/hackathon` is the page for the next hackathon. It says "coming soon" until there is something to announce.
+- `/archive` shows past hackathons and meetings. Its content comes from `lib/archive.ts` (hackathons) and `PAST_MEETINGS` in `lib/club-info.ts` (meetings).
+
+To plan a new hackathon, copy the page of an old one from `app/archive/` to `app/hackathon/page.tsx` and change its tracks, schedule and sponsors. When it is over, move the page to `app/archive/<name>/page.tsx` and add it to `lib/archive.ts`.
+
+## Officer Portal
+
+`/portal` is a sign-in page for officers and ambassadors. Nothing on the site links to it and search engines are told to skip it. This repository is public, so anyone can read the address here: what protects the portal is the sign-in, so never put private data or links in the code.
+
+The page shows a 404 on the live site until all of these settings exist (see `env.example`):
+
+1. **Database**: create a Postgres database (for example on [Neon](https://neon.tech)) and set `DATABASE_URL`.
+2. **Google sign-in**: in the [Google Cloud Console](https://console.cloud.google.com/apis/credentials), create an OAuth client of type "Web application". Add `https://claudebuilder.club/api/auth/callback/google` and `http://localhost:3000/api/auth/callback/google` as redirect addresses. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
+3. **Better Auth**: set `BETTER_AUTH_SECRET` to a random string of at least 32 characters, and `BETTER_AUTH_URL` to the site address.
+4. **Officer list**: set `OFFICER_EMAILS` to the @asu.edu addresses that may enter, separated by commas. Redeploy after changing it.
+5. **Tables**: with the same settings in `.env`, run `pnpm dlx @better-auth/cli migrate` once.
+
+New portal pages and API routes must call `getPortalVisitor()` from `lib/officers.ts` on the server and check `isOfficer`.
+
 ## Developer Tools
 
 ### Component Showcase (`/devs`)

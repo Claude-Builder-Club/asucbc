@@ -30,9 +30,9 @@ export default function CalendarHeader({
   const monthName = getMonthName(currentDate.getMonth());
 
   return (
-    <div className="flex items-center justify-between mb-6">
+    <div className="flex items-center justify-between mb-4 short:mb-2">
       {/* Month Only */}
-      <Heading level="h2" animate={false} className="min-w-0 !text-xl min-[360px]:!text-2xl sm:!text-4xl lg:!text-3xl xl:!text-5xl">
+      <Heading level="h2" animate={false} className="min-w-0 !text-xl min-[360px]:!text-2xl sm:!text-4xl lg:!text-3xl xl:!text-5xl short:!text-3xl">
         {monthName}
       </Heading>
 
@@ -42,7 +42,7 @@ export default function CalendarHeader({
         <button
           onClick={() => handleButtonClick(onPreviousMonth, 'prev')}
           disabled={isLoading}
-          className={`p-2 rounded-full hover:bg-[var(--theme-text-accent)]/20 hover:scale-110 hover:shadow-md transition-all duration-300 ease-in-out disabled:opacity-50 disabled:cursor-not-allowed ${
+          className={`p-3 lg:p-2 rounded-full hover:bg-[var(--theme-text-accent)]/20 hover:scale-110 hover:shadow-md transition-all duration-300 ease-in-out disabled:opacity-50 disabled:cursor-not-allowed ${
             activeButton === 'prev' ? 'bg-[var(--theme-text-accent)] scale-110 shadow-md text-white' : ''
           }`}
           aria-label="Previous month"
@@ -66,7 +66,7 @@ export default function CalendarHeader({
         <button
           onClick={() => handleButtonClick(onGoToToday, 'today')}
           disabled={isLoading}
-          className={`px-2 sm:px-4 py-2 text-sm font-medium hover:bg-[var(--theme-text-accent)]/20 hover:scale-105 hover:shadow-md rounded-full transition-all duration-300 ease-in-out disabled:opacity-50 disabled:cursor-not-allowed ${
+          className={`px-2 sm:px-4 py-3 lg:py-2 text-sm font-medium hover:bg-[var(--theme-text-accent)]/20 hover:scale-105 hover:shadow-md rounded-full transition-all duration-300 ease-in-out disabled:opacity-50 disabled:cursor-not-allowed ${
             activeButton === 'today' ? 'bg-[var(--theme-text-accent)] scale-105 shadow-md text-white' : 'text-[var(--theme-text-primary)]'
           }`}
         >
@@ -77,7 +77,7 @@ export default function CalendarHeader({
         <button
           onClick={() => handleButtonClick(onNextMonth, 'next')}
           disabled={isLoading}
-          className={`p-2 rounded-full hover:bg-[var(--theme-text-accent)]/20 hover:scale-110 hover:shadow-md transition-all duration-300 ease-in-out disabled:opacity-50 disabled:cursor-not-allowed ${
+          className={`p-3 lg:p-2 rounded-full hover:bg-[var(--theme-text-accent)]/20 hover:scale-110 hover:shadow-md transition-all duration-300 ease-in-out disabled:opacity-50 disabled:cursor-not-allowed ${
             activeButton === 'next' ? 'bg-[var(--theme-text-accent)] scale-110 shadow-md text-white' : ''
           }`}
           aria-label="Next month"

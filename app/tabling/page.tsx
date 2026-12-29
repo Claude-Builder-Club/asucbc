@@ -322,18 +322,9 @@ export default function TablingPage() {
               </div>
             </Card>
           </motion.div>
-
-          {/* Footer */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ type: "spring" as const, stiffness: 100, damping: 20, delay: 0.8 }}
-            className="pt-8"
-          >
-            <Footer />
-          </motion.div>
         </motion.div>
       </div>
+      <Footer />
     </div>
   );
 }

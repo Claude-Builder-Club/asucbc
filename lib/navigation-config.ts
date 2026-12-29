@@ -1,4 +1,4 @@
-import { showHackathonPromo } from "@/app/theme-config";
+import { CLUB_LINKS } from "@/lib/club-info";
 
 /**
  * Navigation Configuration
@@ -10,6 +10,8 @@ export interface NavigationItem {
   href: string;
   description?: string;
   category: "main" | "hidden" | "external";
+  /** Header menu this page sits in. Leave out to give it its own link */
+  group?: "Club" | "Events";
   showInHeader?: boolean;
   showInCommandMenu?: boolean;
   isExternal?: boolean;
@@ -18,8 +20,19 @@ export interface NavigationItem {
   umamiEvent?: string;
   isConditional?: boolean;
   isVisible?: () => boolean;
-  variant?: "primary" | "secondary" | "default";
+  variant?: "primary" | "secondary" | "glass" | "default";
 }
+
+export interface NavigationGroup {
+  label: string;
+  items: ReadonlyArray<NavigationItem>;
+}
+
+export type NavigationEntry = NavigationItem | NavigationGroup;
+
+export const isNavigationGroup = (
+  entry: NavigationEntry
+): entry is NavigationGroup => "items" in entry;
 
 /**
  * Get all navigation items
@@ -44,6 +57,7 @@ export const getNavigationItems = (): NavigationItem[] => {
       href: "/about",
       description: "Learn about ASU Claude Builder Club",
       category: "main",
+      group: "Club",
       showInHeader: true,
       showInCommandMenu: true,
       keywords: ["about", "info", "information", "club"],
@@ -56,11 +70,51 @@ export const getNavigationItems = (): NavigationItem[] => {
       href: "/team",
       description: "Meet our team members",
       category: "main",
+      group: "Club",
       showInHeader: true,
       showInCommandMenu: true,
       keywords: ["team", "members", "people", "staff"],
       icon: "👥",
       umamiEvent: "Nav - Team",
+      variant: "default",
+    },
+    {
+      label: "Apply",
+      href: "/apply",
+      description: "Apply to join the officer team",
+      category: "main",
+      group: "Club",
+      showInHeader: true,
+      showInCommandMenu: true,
+      keywords: ["apply", "application", "officer", "team"],
+      icon: "📝",
+      umamiEvent: "Nav - Apply",
+      variant: "default",
+    },
+    {
+      label: "Hackathon",
+      href: "/hackathon",
+      description: "Our next hackathon, coming soon",
+      category: "main",
+      group: "Events",
+      showInHeader: true,
+      showInCommandMenu: true,
+      keywords: ["hackathon", "hackasu", "event", "competition", "coding", "next"],
+      icon: "🚀",
+      umamiEvent: "Nav - Hackathon",
+      variant: "default",
+    },
+    {
+      label: "Archive",
+      href: "/archive",
+      description: "Past hackathons and meetings",
+      category: "main",
+      group: "Events",
+      showInHeader: true,
+      showInCommandMenu: true,
+      keywords: ["archive", "past", "previous", "history", "winners", "meetings", "photos"],
+      icon: "🗂️",
+      umamiEvent: "Nav - Archive",
       variant: "default",
     },
     {
@@ -89,18 +143,6 @@ export const getNavigationItems = (): NavigationItem[] => {
     },
 
     {
-      label: "Apply",
-      href: "/apply",
-      description: "Apply to join ASU Claude Builder Club",
-      category: "main",
-      showInHeader: true,
-      showInCommandMenu: true,
-      keywords: ["apply", "application", "join", "member"],
-      icon: "📝",
-      umamiEvent: "Nav - Apply",
-      variant: "default",
-    },
-    {
       label: "Sponsor",
       href: "/sponsor",
       description: "HackASU sponsorship package",
@@ -110,21 +152,6 @@ export const getNavigationItems = (): NavigationItem[] => {
       keywords: ["sponsor", "sponsorship", "hackasu", "package", "partner"],
       icon: "\u2728",
       umamiEvent: "Nav - Sponsor",
-    },
-    // Conditional pages
-    {
-      label: "Hackathon",
-      href: "/hackathon2",
-      description: "View hackathon information and sign up",
-      category: "main",
-      showInHeader: true,
-      showInCommandMenu: true,
-      isConditional: true,
-      isVisible: () => showHackathonPromo,
-      keywords: ["hackathon", "event", "competition", "coding"],
-      icon: "🚀",
-      umamiEvent: "Nav - Hackathon",
-      variant: "secondary",
     },
     // Hidden pages (not in header but accessible via command menu)
     {
@@ -142,13 +169,13 @@ export const getNavigationItems = (): NavigationItem[] => {
     // External links
     {
       label: "Join Us",
-      href: "https://docs.google.com/forms/d/e/1FAIpQLScP9LuFwiHEx806tv9zczjCIEzqO1Zjb-FjB4XWoa6BS1NNKQ/viewform",
-      description: "Fill out our membership form",
+      href: CLUB_LINKS.checkInForm,
+      description: "Fill in the meeting check-in form",
       category: "external",
       showInHeader: true,
       showInCommandMenu: true,
       isExternal: true,
-      keywords: ["join", "signup", "register", "membership", "form"],
+      keywords: ["join", "signup", "register", "membership", "form", "check in", "attendance", "credits"],
       icon: "✨",
       umamiEvent: "Header - Join Us",
       variant: "primary",
@@ -164,7 +191,7 @@ export const getNavigationItems = (): NavigationItem[] => {
       keywords: ["FAQ", "questions", "help", "support", "common issues"],
       icon: "🤔",
       umamiEvent: "Nav - FAQ",
-      variant: "primary",
+      variant: "glass",
     }
   ];
 
@@ -181,6 +208,27 @@ export const getHeaderNavigationItems = (): NavigationItem[] => {
       return item.isVisible();
     }
     return true;
+  });
+};
+
+/**
+ * Get the header navigation with grouped pages gathered into menus.
+ * Each menu stands where its first page is listed.
+ */
+export const getHeaderNavigationEntries = (): ReadonlyArray<NavigationEntry> => {
+  const items = getHeaderNavigationItems();
+
+  return items.flatMap((item, index): NavigationEntry[] => {
+    if (!item.group) return [item];
+    const isFirstInGroup =
+      items.findIndex((other) => other.group === item.group) === index;
+    if (!isFirstInGroup) return [];
+    return [
+      {
+        label: item.group,
+        items: items.filter((other) => other.group === item.group),
+      },
+    ];
   });
 };
 

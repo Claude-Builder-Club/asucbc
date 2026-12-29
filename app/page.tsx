@@ -1,13 +1,14 @@
 "use client";
 
-import Image from "next/image";
-import Header from "./components/Header";
-import Footer from "./components/Footer";
 import CalendarContainer from "./components/calendar/CalendarContainer";
 import JoinCard from "./components/JoinCard";
+import EventHighlights from "./components/EventHighlights";
 import HackathonPromo from "./components/HackathonPromo";
+import ScrollCue from "./components/ScrollCue";
 import { showHackathonPromo } from "./theme-config";
-import { Heading, Text } from "./components/ui";
+import { Heading } from "./components/ui";
+import PageShell from "./components/ui/PageShell";
+import { CLUB_LINKS } from "@/lib/club-info";
 import { motion } from "framer-motion";
 
 const pageVariants = {
@@ -22,7 +23,7 @@ const pageVariants = {
 };
 
 const leftColumnVariants = {
-  hidden: { opacity: 0, x: -20 },
+  hidden: { opacity: 0, x: -12 },
   visible: {
     opacity: 1,
     x: 0,
@@ -36,8 +37,9 @@ const leftColumnVariants = {
   },
 };
 
+// Slides less than the page padding, so phones never scroll sideways
 const rightColumnVariants = {
-  hidden: { opacity: 0, x: 20 },
+  hidden: { opacity: 0, x: 12 },
   visible: {
     opacity: 1,
     x: 0,
@@ -68,66 +70,67 @@ const itemVariants = {
 
 export default function Home() {
   return (
-    <div className="max-h-full flex flex-col ">
-      <Header />
-
-      <motion.div
-        variants={pageVariants}
-        initial="hidden"
-        animate="visible"
-        className="font-sans flex-1 pt-4 px-4 pb-0 sm:pt-8 sm:px-8 md:p-20 relative z-10"
-      >
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-start max-w-7xl mx-auto">
-          {/* Left half - Title + Hackathon + Join Card */}
+    <PageShell className="lg:!pt-0">
+      {/* Desktop: fills the window below the 4rem header, so the photos start
+          off screen and the arrow at the bottom points to them */}
+      <div className="lg:min-h-[calc(100dvh-4rem-1px)] flex flex-col">
+        <motion.div
+          variants={pageVariants}
+          initial="hidden"
+          animate="visible"
+          className="w-full max-w-7xl mx-auto lg:my-auto lg:pt-6 short:pt-4 xshort:pt-3 grid grid-cols-1 lg:grid-cols-2 justify-items-center lg:justify-items-stretch gap-6 lg:gap-8"
+        >
+          {/* Left half - Title + Join Card + past hackathon */}
           <motion.div
             variants={leftColumnVariants}
-            className="flex flex-col justify-start items-center lg:items-start gap-6 text-center lg:text-left w-full max-w-2xl"
+            className="flex flex-col gap-6 short:gap-3 text-center lg:text-left w-full max-w-2xl"
           >
-            <motion.div variants={itemVariants} className="space-y-3 sm:space-y-4 lg:space-y-3 w-full lg:mb-13">
+            <motion.div variants={itemVariants} className="space-y-3 sm:space-y-4 lg:space-y-3 short:space-y-2">
               <Heading
                 level="h1"
                 animate={false}
-                className="leading-tight text-balance lg:text-5xl xl:text-[3.25rem] 2xl:text-[3.5rem]"
+                className="leading-tight lg:leading-[1.15] text-balance lg:!text-[min(5.2vh,3.6vw,3.5rem)] short:!text-[clamp(2.25rem,min(6vh,3.6vw),3rem)]"
               >
                 The Arizona State University Claude Builder Club
               </Heading>
               <Heading
                 level="h3"
-                className="leading-relaxed text-balance lg:text-2xl xl:text-2xl"
+                className="leading-relaxed short:leading-snug text-balance lg:!text-2xl short:!text-xl"
               >
-                Where curiosity meets <span className="text-[var(--theme-text-accent)] font-bold underline">cutting-edge AI</span>. Build <span className="text-[var(--theme-text-accent)] font-bold underline">anything</span>. Create the <span className="text-[var(--theme-text-accent)] font-bold underline italic">impossible</span>.
+                Where curiosity meets <span className="text-[var(--theme-text-accent)] font-bold underline whitespace-nowrap">cutting-edge AI</span>. Build <span className="text-[var(--theme-text-accent)] font-bold underline">anything</span>. Create the <span className="text-[var(--theme-text-accent)] font-bold underline italic">impossible</span>.
               </Heading>
             </motion.div>
 
-            {/* Join Card moved here */}
-            <motion.div variants={itemVariants} className="w-full">
+            {/* Grows so its bottom edge lines up with the calendar */}
+            <motion.div variants={itemVariants} className="flex-1">
               <JoinCard
-                discordHref="https://discord.gg/PRh8F2XebB"
-                benefitsHref="https://docs.google.com/forms/d/e/1FAIpQLScP9LuFwiHEx806tv9zczjCIEzqO1Zjb-FjB4XWoa6BS1NNKQ/viewform"
+                discordHref={CLUB_LINKS.discordInvite}
+                checkInHref={CLUB_LINKS.checkInForm}
               />
             </motion.div>
 
-            {/* Hackathon promo */}
             {showHackathonPromo && (
               <motion.div variants={itemVariants}>
-                <HackathonPromo className="mt-2" />
+                <HackathonPromo />
               </motion.div>
             )}
           </motion.div>
 
-          {/* Right half - Calendar only */}
+          {/* Right half - Calendar */}
           <motion.div
             variants={rightColumnVariants}
-            className="flex flex-col items-center lg:items-start w-full max-w-2xl"
+            className="w-full max-w-2xl"
           >
-            <motion.div variants={itemVariants} className="w-full">
-              <CalendarContainer className="w-full" />
+            <motion.div variants={itemVariants} className="h-full">
+              <CalendarContainer className="h-full" />
             </motion.div>
           </motion.div>
-        </div>
-      </motion.div>
+        </motion.div>
 
-      <Footer />
-    </div>
+        <ScrollCue targetId="events" />
+      </div>
+
+      <EventHighlights id="events" className="mt-12 lg:mt-16 mb-6 lg:mb-12" />
+    </PageShell>
   );
 }

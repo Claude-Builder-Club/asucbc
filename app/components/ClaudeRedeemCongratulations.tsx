@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Heading, Text, Button } from "./ui";
 import Link from "next/link";
+import { CLUB_LINKS, MEMBER_BENEFITS } from "@/lib/club-info";
 
 const containerVariants = {
   hidden: { opacity: 0, scale: 0.9 },
@@ -53,7 +54,7 @@ export default function ClaudeRedeemCongratulations() {
       variants={containerVariants}
       initial="hidden"
       animate="visible"
-      className="relative py-12 px-6 text-center overflow-hidden"
+      className="relative py-6 sm:py-8 sm:px-6 text-center overflow-hidden"
     >
       {/* Confetti Effect */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -124,8 +125,9 @@ export default function ClaudeRedeemCongratulations() {
 
       <motion.div variants={itemVariants}>
         <Text size="base" variant="secondary" className="mb-8 max-w-xl mx-auto">
-          We've received your redemption request and will process it shortly.
-          You should receive your Claude Pro access and API credits within 1-2 business days.
+          We&apos;ve received your request for {MEMBER_BENEFITS.claudePro} and{" "}
+          {MEMBER_BENEFITS.apiCredits}. Timing varies, and some members have
+          waited more than 10 days.
         </Text>
       </motion.div>
 
@@ -141,7 +143,8 @@ export default function ClaudeRedeemCongratulations() {
                 <span className="text-[var(--theme-text-accent)] text-sm font-bold">1</span>
               </div>
               <Text size="base" variant="primary">
-                <strong>Check your email</strong> for your Claude Pro invitation and API credits
+                <strong>Check your email.</strong> Claude Pro and API credits
+                arrive separately, in different emails.
               </Text>
             </div>
             <div className="flex items-start space-x-3">
@@ -149,7 +152,8 @@ export default function ClaudeRedeemCongratulations() {
                 <span className="text-[var(--theme-text-accent)] text-sm font-bold">2</span>
               </div>
               <Text size="base" variant="primary">
-                <strong>Activate Claude Pro</strong> and enjoy unlimited access for the semester
+                <strong>Claim Claude Pro.</strong> It doesn&apos;t switch on by
+                itself. Open the email and use its link.
               </Text>
             </div>
             <div className="flex items-start space-x-3">
@@ -157,7 +161,14 @@ export default function ClaudeRedeemCongratulations() {
                 <span className="text-[var(--theme-text-accent)] text-sm font-bold">3</span>
               </div>
               <Text size="base" variant="primary">
-                <strong>Use the API</strong> to build amazing projects with your credits
+                <strong>Nothing after a while?</strong> Use the{" "}
+                <Link
+                  href="/contact"
+                  className="underline font-medium hover:text-[var(--theme-text-accent)]"
+                >
+                  contact form
+                </Link>
+                . Include your ASU email and the date of the meeting you attended.
               </Text>
             </div>
           </div>
@@ -167,7 +178,7 @@ export default function ClaudeRedeemCongratulations() {
       {/* Action Buttons */}
       <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 justify-center">
         <Link
-          href="https://console.anthropic.com"
+          href={CLUB_LINKS.claudePlatform}
           target="_blank"
           rel="noopener noreferrer"
           data-umami-event="Redeem Congratulations - Claude Console"

@@ -14,6 +14,10 @@ interface CalendarContainerProps {
   className?: string;
 }
 
+// Uses the 1st so moving on from the 29th-31st can't skip a shorter month
+const addMonths = (date: Date, months: number) =>
+  new Date(date.getFullYear(), date.getMonth() + months, 1);
+
 export default function CalendarContainer({ className = '' }: CalendarContainerProps) {
   const [calendarState, setCalendarState] = useState<CalendarState>({
     currentDate: new Date(),
@@ -41,16 +45,10 @@ export default function CalendarContainer({ className = '' }: CalendarContainerP
       setCalendarState(prev => ({ ...prev, isLoading: true, error: null }));
       
       try {
-        console.log('Loading events for month:', calendarState.currentDate.getFullYear(), calendarState.currentDate.getMonth());
-        console.log('API Key exists:', !!process.env.GOOGLE_CALENDAR_API_KEY);
-        console.log('Calendar ID:', process.env.GOOGLE_CALENDAR_ID);
-        
         const monthEvents = await getEventsForMonth(
           calendarState.currentDate.getFullYear(),
           calendarState.currentDate.getMonth()
         );
-        
-        console.log('Loaded events:', monthEvents.length, monthEvents);
         setEvents(monthEvents);
         
       } catch (error) {
@@ -79,9 +77,7 @@ export default function CalendarContainer({ className = '' }: CalendarContainerP
   }, [calendarState.currentDate, calendarState.selectedDate, events]);
 
   const handlePreviousMonth = () => {
-    const newDate = new Date(calendarState.currentDate);
-    newDate.setMonth(newDate.getMonth() - 1);
-    setCalendarState(prev => ({ ...prev, currentDate: newDate }));
+    setCalendarState(prev => ({ ...prev, currentDate: addMonths(prev.currentDate, -1) }));
     // Track calendar navigation
     if (typeof window !== 'undefined' && (window as any).umami) {
       (window as any).umami.track('Calendar Previous Month');
@@ -89,9 +85,7 @@ export default function CalendarContainer({ className = '' }: CalendarContainerP
   };
 
   const handleNextMonth = () => {
-    const newDate = new Date(calendarState.currentDate);
-    newDate.setMonth(newDate.getMonth() + 1);
-    setCalendarState(prev => ({ ...prev, currentDate: newDate }));
+    setCalendarState(prev => ({ ...prev, currentDate: addMonths(prev.currentDate, 1) }));
     // Track calendar navigation
     if (typeof window !== 'undefined' && (window as any).umami) {
       (window as any).umami.track('Calendar Next Month');
@@ -140,7 +134,7 @@ export default function CalendarContainer({ className = '' }: CalendarContainerP
       <Card
         gradient
         animated={false}
-        className={className}
+        className={`short:p-4 ${className}`}
       >
         <CalendarHeader
           currentDate={calendarState.currentDate}

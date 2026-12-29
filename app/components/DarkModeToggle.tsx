@@ -45,7 +45,7 @@ export default function DarkModeToggle() {
   return (
     <motion.button
       onClick={toggleTheme}
-      className="fixed bottom-6 right-6 z-50 p-3 rounded-full bg-[var(--theme-button-bg)] text-[var(--theme-button-text)] hover:bg-[var(--theme-button-hover-bg)] hover:text-[var(--theme-button-hover-text)] transition-all duration-300 shadow-lg border-2 border-transparent hover:border-[var(--theme-button-hover-border)] overflow-hidden"
+      className="fixed bottom-4 right-4 short:bottom-2 short:right-3 z-50 p-3 short:p-2 rounded-full bg-[var(--theme-button-bg)] text-[var(--theme-button-text)] hover:bg-[var(--theme-button-hover-bg)] hover:text-[var(--theme-button-hover-text)] transition-all duration-300 shadow-lg border-2 border-transparent hover:border-[var(--theme-button-hover-border)] overflow-hidden"
       aria-label={`Switch to ${resolvedTheme === "light" ? "dark" : "light"} mode`}
       whileHover={{
         scale: 1.1,

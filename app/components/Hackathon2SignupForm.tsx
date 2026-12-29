@@ -496,15 +496,15 @@ export default function Hackathon2SignupForm() {
       {/* Contact Info */}
       <div className="text-center mt-8">
         <Text size="base" variant="secondary" className="mb-2">
-          Questions? Contact us at{" "}
-          <a
-            href="mailto:shivenshekar01@gmail.com"
-            className="text-[var(--theme-text-primary)] hover:underline font-semibold"
-            data-umami-event="Contact Email Click"
+          Questions?{" "}
+          <Link
+            href="/contact"
+            className="text-[var(--theme-text-primary)] underline font-semibold inline-flex min-h-11 items-center"
+            data-umami-event="Contact Page Click"
             data-umami-event-location="Hackathon2 Form"
           >
-            shivenshekar01@gmail.com
-          </a>
+            Contact us
+          </Link>
         </Text>
       </div>
     </div>

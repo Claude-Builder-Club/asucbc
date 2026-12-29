@@ -106,16 +106,16 @@ export default function EventModal({ event, isOpen, onClose, onAddToCalendar }: 
       />
       
       {/* Modal */}
-      <div className="relative bg-[var(--theme-card-bg)] border border-[var(--theme-card-border)] rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden transform transition-all duration-300 ease-out">
+      <div className="relative bg-[var(--theme-card-bg)] border border-[var(--theme-card-border)] rounded-2xl shadow-2xl max-w-lg w-full max-h-[90dvh] flex flex-col overflow-hidden transform transition-all duration-300 ease-out">
         {/* Header */}
-        <div className="bg-[var(--theme-card-bg)] border-b border-[var(--theme-card-border)] px-6 py-5">
+        <div className="bg-[var(--theme-card-bg)] border-b border-[var(--theme-card-border)] px-4 sm:px-6 py-4 short:py-3">
           <div className="flex items-center justify-between">
-            <Heading level="h2" animate={false} className="pr-4 !text-2xl sm:!text-3xl">
+            <Heading level="h2" animate={false} className="min-w-0 pr-4 break-words !text-xl sm:!text-3xl short:!text-2xl">
               {event.summary}
             </Heading>
             <button
               onClick={onClose}
-              className="text-[var(--theme-text-primary)]/60 hover:text-[var(--theme-text-primary)] hover:bg-[var(--theme-button-alternate-bg)] rounded-full p-2 transition-all duration-200 ease-in-out flex-shrink-0"
+              className="text-[var(--theme-text-primary)]/60 hover:text-[var(--theme-text-primary)] hover:bg-[var(--theme-button-alternate-bg)] rounded-full p-3 transition-all duration-200 ease-in-out flex-shrink-0"
               aria-label="Close modal"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -126,7 +126,7 @@ export default function EventModal({ event, isOpen, onClose, onAddToCalendar }: 
         </div>
 
         {/* Content */}
-        <div className="p-6 space-y-6 min-h-0 overflow-y-auto bg-[var(--theme-card-bg)]">
+        <div className="p-4 sm:p-6 space-y-4 min-h-0 overflow-y-auto bg-[var(--theme-card-bg)]">
           
           {/* Date and Time */}
           <div className="flex items-center space-x-3 p-4 bg-[var(--theme-button-alternate-bg)] rounded-xl border border-[var(--theme-card-border)]">
@@ -179,7 +179,7 @@ export default function EventModal({ event, isOpen, onClose, onAddToCalendar }: 
                 href={event.htmlLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center space-x-2 text-[var(--theme-text-accent)] hover:text-[var(--theme-button-hover-bg)] transition-colors text-sm font-medium"
+                className="inline-flex items-center min-h-11 space-x-2 text-[var(--theme-text-accent)] hover:text-[var(--theme-button-hover-bg)] transition-colors text-sm font-medium"
               >
                 <span>View in Google Calendar</span>
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

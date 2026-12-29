@@ -1,9 +1,11 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Heading, Text, Label, Input, Button, ButtonGroup } from "./ui";
+import Link from "next/link";
+import { Text, Label, Input, Button, ButtonGroup } from "./ui";
 import ClaudeRedeemCongratulations from "./ClaudeRedeemCongratulations";
 import { getCalendarSubscriptionUrl } from "@/lib/calendar/google";
+import { CLUB_LINKS } from "@/lib/club-info";
 
 interface FormData {
   firstName: string;
@@ -295,19 +297,11 @@ export default function ClaudeRedeemForm() {
   const calendarUrl = getCalendarSubscriptionUrl();
 
   return (
-    <div className="max-w-2xl mx-auto pt-8 sm:pt-12 md:pt-16">
-      <div className="mb-8">
-        <Heading level="h2" animate={false} className="mb-4">
-          Free Claude API Credits + Pro
-        </Heading>
-        <Text size="lg" variant="primary" className="mb-2 font-semibold">
-          Get free Claude Pro for the semester plus API credits!
-        </Text>
-        <Text size="sm" variant="secondary">
-          All fields marked with * are required. Location verification is
-          required to redeem.
-        </Text>
-      </div>
+    <div>
+      <Text size="sm" variant="secondary" className="mb-4">
+        All fields marked with * are required. Allow location access when your
+        browser asks.
+      </Text>
 
       {/* Cooldown Banner */}
       {/* {cooldownActive && (
@@ -324,7 +318,7 @@ export default function ClaudeRedeemForm() {
 
       {/* Location Status Banner */}
       {locationStatus === "loading" && (
-        <div className="mb-6 p-4 bg-blue-500/10 border border-blue-500/30 rounded-lg">
+        <div className="mb-4 p-3 bg-blue-500/10 border border-blue-500/30 rounded-lg">
           <p className="font-medium text-blue-600 dark:text-blue-400">
             Requesting location access...
           </p>
@@ -335,7 +329,7 @@ export default function ClaudeRedeemForm() {
       )}
 
       {locationStatus === "error" && (
-        <div className="mb-6 p-4 bg-red-500/10 border border-red-500/30 rounded-lg">
+        <div className="mb-4 p-3 bg-red-500/10 border border-red-500/30 rounded-lg">
           <p className="font-medium text-red-600 dark:text-red-400">
             Location access required
           </p>
@@ -347,18 +341,18 @@ export default function ClaudeRedeemForm() {
       )}
 
       {locationStatus === "success" && (
-        <div className="mb-6 p-4 bg-green-500/10 border border-green-500/30 rounded-lg">
+        <div className="mb-4 p-3 bg-green-500/10 border border-green-500/30 rounded-lg">
           <p className="font-medium text-green-600 dark:text-green-400">
-            Location verified
+            Location found
           </p>
           <p className="text-sm mt-1 text-green-600/80 dark:text-green-400/80">
-            You are eligible to submit the form.
+            We&apos;ll check it against the meeting location when you submit.
           </p>
         </div>
       )}
 
       {submitStatus === "error" && (
-        <div className="mb-6 p-4 bg-red-500/10 border border-red-500/30 rounded-lg">
+        <div className="mb-4 p-3 bg-red-500/10 border border-red-500/30 rounded-lg">
           <p className="font-medium text-red-600 dark:text-red-400">
             Submission error
           </p>
@@ -368,7 +362,10 @@ export default function ClaudeRedeemForm() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form
+        onSubmit={handleSubmit}
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-5 short:gap-y-4"
+      >
         {/* First Name */}
         <div className={locationStatus === "error" ? "opacity-50" : ""}>
           <Label htmlFor="firstName" required>
@@ -382,6 +379,7 @@ export default function ClaudeRedeemForm() {
             onChange={handleInputChange}
             error={errors.firstName}
             placeholder="Enter your first name"
+            autoComplete="given-name"
             fullWidth
             disabled={locationStatus === "error"}
           />
@@ -400,13 +398,16 @@ export default function ClaudeRedeemForm() {
             onChange={handleInputChange}
             error={errors.lastName}
             placeholder="Enter your last name"
+            autoComplete="family-name"
             fullWidth
             disabled={locationStatus === "error"}
           />
         </div>
 
         {/* ASU Email */}
-        <div className={locationStatus === "error" ? "opacity-50" : ""}>
+        <div
+          className={`sm:col-span-2 lg:col-span-1 ${locationStatus === "error" ? "opacity-50" : ""}`}
+        >
           <Label htmlFor="asuEmail" required>
             ASU Email (must end in .edu)
           </Label>
@@ -418,6 +419,9 @@ export default function ClaudeRedeemForm() {
             onChange={handleInputChange}
             error={errors.asuEmail}
             placeholder="your.email@asu.edu"
+            autoComplete="email"
+            inputMode="email"
+            autoCapitalize="none"
             fullWidth
             disabled={locationStatus === "error"}
           />
@@ -425,9 +429,9 @@ export default function ClaudeRedeemForm() {
 
         {/* Has Received Credits */}
         <div
-          className={
+          className={`col-span-full ${
             locationStatus === "error" ? "opacity-50 pointer-events-none" : ""
-          }
+          }`}
         >
           <Label required>Have you received your API credits?</Label>
           <ButtonGroup
@@ -463,7 +467,9 @@ export default function ClaudeRedeemForm() {
         </div>
 
         {/* Claude Org ID */}
-        <div className={locationStatus === "error" ? "opacity-50" : ""}>
+        <div
+          className={`col-span-full ${locationStatus === "error" ? "opacity-50" : ""}`}
+        >
           <Label htmlFor="orgId" required>
             What&apos;s your Claude platform Org ID?
           </Label>
@@ -474,17 +480,31 @@ export default function ClaudeRedeemForm() {
             value={formData.orgId}
             onChange={handleInputChange}
             error={errors.orgId}
-            placeholder="org-xxxxxxxxxxxxxxxxxxxxx"
+            placeholder="12345678-1234-1234-..."
+            autoComplete="off"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
             fullWidth
             disabled={locationStatus === "error"}
           />
-          <Text size="xs" variant="secondary" className="mt-2">
-            You can find your Org ID in your Claude Console settings
+          <Text size="sm" variant="secondary" className="mt-1">
+            Use your personal Claude account. Copy the Org ID from account
+            settings on{" "}
+            <a
+              href={CLUB_LINKS.claudePlatform}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline font-medium text-[var(--theme-text-primary)] hover:text-[var(--theme-text-accent)]"
+            >
+              platform.claude.com
+            </a>
+            .
           </Text>
         </div>
 
         {/* Action Buttons */}
-        <div className="pt-6 flex flex-col sm:flex-row gap-2">
+        <div className="col-span-full flex flex-col sm:flex-row gap-3">
           <Button
             type="submit"
             variant="primary"
@@ -554,19 +574,17 @@ export default function ClaudeRedeemForm() {
       </form>
 
       {/* Contact Info */}
-      <div className="text-center mt-8">
-        <Text size="base" variant="secondary" className="mb-2">
-          Questions? Contact us at{" "}
-          <a
-            href="mailto:shivenshekar01@gmail.com"
-            className="text-[var(--theme-text-primary)] hover:underline font-semibold"
-            data-umami-event="Contact Email Click"
-            data-umami-event-location="Claude Redeem Form"
-          >
-            shivenshekar01@gmail.com
-          </a>
-        </Text>
-      </div>
+      <Text size="base" variant="secondary" className="text-center mt-2">
+        Questions? Use the{" "}
+        <Link
+          href="/contact"
+          className="inline-block py-2.5 underline font-semibold text-[var(--theme-text-primary)] hover:text-[var(--theme-text-accent)]"
+          data-umami-event="Contact Form Click"
+          data-umami-event-location="Claude Redeem Form"
+        >
+          contact form
+        </Link>
+      </Text>
     </div>
   );
 }

@@ -56,10 +56,10 @@ const sendDiscordNotification = async (submission: ContactSubmission) => {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        content: "📩 New industry inquiry received",
+        content: "📩 New contact form message",
         embeds: [
           {
-            title: submission.subject || "Industry Inquiry",
+            title: submission.subject || "Contact form message",
             color: 0xff914d,
             description: truncate(submission.message || "No message provided."),
             fields: [
@@ -117,7 +117,7 @@ export async function POST(request: NextRequest) {
       from: process.env.SMTP_USER,
       to: process.env.RECIPIENT_EMAIL || process.env.SMTP_USER,
       replyTo: email,
-      subject: `Industry Inquiry: ${subject}`,
+      subject: `Contact form: ${subject}`,
       text: `New contact request from ${submission.name} (${submission.email})\n\nCompany: ${
         submission.company || "N/A"
       }\nSubject: ${submission.subject}\n\nMessage:\n${submission.message}\n\nSubmitted at: ${submission.submittedAt}`,
